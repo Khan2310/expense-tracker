@@ -1,0 +1,414 @@
+/* ============================================
+   COMMON STYLES - Reusable CSS Classes
+   ============================================ */
+
+/* Typography */
+.text-heading-lg {
+  font-family: 'Inter', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: 0;
+}
+
+.text-heading-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+
+.text-heading-sm {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+
+.text-body-lg {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.text-body-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.text-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+.text-caption {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+/* Layout Containers */
+.container-main {
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.container-body {
+  background-color: #f9fafb;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.container-inner {
+  background-color: transparent;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.container-content {
+  background-color: transparent;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.container-sidebar {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.container-main-content {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cards */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #f3f4f6;
+  border-radius: 16px;
+  box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.card-form {
+  height: auto;
+  padding: 24px;
+}
+
+.card-summary {
+  height: auto;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.card-expenses {
+  height: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Buttons */
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #9333ea 100%);
+  color: #ffffff;
+  height: 48px;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-icon {
+  background-color: transparent;
+  color: #6b7280;
+  border-radius: 8px;
+  height: 40px;
+  width: 30px;
+  padding: 0;
+}
+
+.btn-icon:hover {
+  background-color: #f3f4f6;
+}
+
+/* Forms */
+.form-group {
+  background-color: transparent;
+  border: 0 solid #e5e7eb;
+  height: 78px;
+  width: 100%;
+  position: absolute;
+}
+
+.form-label {
+  background-color: transparent;
+  border: 0 solid #e5e7eb;
+  height: 20px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.form-label-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  text-transform: capitalize;
+}
+
+.form-input {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  height: 50px;
+  padding: 0 15px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #111827;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-input::placeholder {
+  color: #d1d5db;
+}
+
+.form-input-wrapper {
+  position: relative;
+  height: 50px;
+}
+
+.form-input-icon {
+  position: absolute;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 24px;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.form-input-icon-right {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  color: #d1d5db;
+}
+
+/* Icons Container */
+.icon-wrapper {
+  background-color: transparent;
+  border: 0 solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.icon-box {
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.icon-box-lg {
+  width: 40px;
+  height: 40px;
+}
+
+.icon-box-red {
+  background-color: #fee2e2;
+}
+
+.icon-box-blue {
+  background-color: #dbeafe;
+}
+
+.icon-box-green {
+  background-color: #dcfce7;
+}
+
+.icon-box-purple {
+  background-color: #f3e8ff;
+}
+
+.icon-box-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #9333ea 100%);
+}
+
+/* Badge/Tag */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.badge-success {
+  background-color: #f0fdf4;
+  color: #059669;
+}
+
+.badge-info {
+  background-color: #f0f9ff;
+  color: #0284c7;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background-color: #e5e7eb;
+  width: 100%;
+  margin: 12px 0;
+}
+
+/* Shadow */
+.shadow-sm {
+  box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-md {
+  box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Spacing Utilities */
+.p-6 {
+  padding: 24px;
+}
+
+.p-4 {
+  padding: 16px;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+.gap-3 {
+  gap: 12px;
+}
+
+.gap-4 {
+  gap: 16px;
+}
+
+/* Color Utilities */
+.text-gray-900 {
+  color: #111827;
+}
+
+.text-gray-700 {
+  color: #374151;
+}
+
+.text-gray-500 {
+  color: #6b7280;
+}
+
+.text-emerald-600 {
+  color: #059669;
+}
+
+.text-blue-600 {
+  color: #2563eb;
+}
+
+.bg-emerald-50 {
+  background-color: #f0fdf4;
+}
+
+.bg-blue-50 {
+  background-color: #f0f9ff;
+}
+
+.bg-gray-50 {
+  background-color: #f9fafb;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container-body {
+    width: 100%;
+    height: auto;
+  }
+
+  .container-inner {
+    left: 0;
+    width: 100%;
+  }
+
+  .container-content {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .container-sidebar {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .container-main-content {
+    left: 0;
+    width: 100%;
+  }
+}

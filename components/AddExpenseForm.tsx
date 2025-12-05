@@ -1,0 +1,105 @@
+"use client";
+
+import { useState } from "react";
+
+export default function AddExpenseForm() {
+  const [formData, setFormData] = useState({
+    title: "",
+    amount: "",
+    date: new Date().toISOString().split("T")[0],
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Add expense logic here
+    console.log("Form submitted:", formData);
+    setFormData({
+      title: "",
+      amount: "",
+      date: new Date().toISOString().split("T")[0],
+    });
+  };
+
+  return (
+    <div className="card card-form">
+      <div className="form-section-title">
+        <img src="/icons/plus-circle.svg" alt="Add" className="form-section-icon w-5 h-5" />
+        <h2 className="form-section-heading">Add Expense</h2>
+      </div>
+
+      <form onSubmit={handleSubmit} className="form-wrapper">
+        {/* Title Input */}
+        <div className="form-group-item">
+          <label className="form-label">
+            <span className="form-label-text">Title</span>
+          </label>
+          <input
+            type="text"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            placeholder="Enter expense title"
+            className="form-input"
+          />
+        </div>
+
+        {/* Amount Input */}
+        <div className="form-group-item">
+          <label className="form-label">
+            <span className="form-label-text">Amount</span>
+          </label>
+          <div className="form-input-wrapper">
+            <span className="form-input-icon">$</span>
+            <input
+              type="number"
+              name="amount"
+              value={formData.amount}
+              onChange={handleChange}
+              placeholder="0.00"
+              step="0.01"
+              className="form-input pl-8"
+            />
+          </div>
+        </div>
+
+        {/* Date Input */}
+        <div className="form-group-item">
+          <label className="form-label">
+            <span className="form-label-text">Date</span>
+          </label>
+          <div className="form-input-wrapper">
+            <input
+              type="date"
+              name="date"
+              value={formData.date}
+              onChange={handleChange}
+              className="form-input pr-12"
+            />
+            <img
+              src="/icons/calendar.svg"
+              alt="Calendar"
+              className="form-input-icon-right w-6 h-6"
+            />
+          </div>
+        </div>
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          className="btn btn-primary mt-4"
+        >
+          <img src="/icons/plus.svg" alt="Add" className="w-3.5 h-4" />
+          <span>Add Expense</span>
+        </button>
+      </form>
+    </div>
+  );
+}
