@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 export default function AddExpenseForm() {
   const [formData, setFormData] = useState({
@@ -9,12 +9,20 @@ export default function AddExpenseForm() {
     date: new Date().toISOString().split("T")[0],
   });
 
+  const dateInputRef = useRef<HTMLInputElement>(null);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
+  };
+
+  const handleCalendarIconClick = () => {
+    console.log("check on date picker click");
+    
+    dateInputRef.current?.click();
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -77,6 +85,7 @@ export default function AddExpenseForm() {
           </label>
           <div className="form-input-wrapper">
             <input
+              ref={dateInputRef}
               type="date"
               name="date"
               value={formData.date}
@@ -87,6 +96,7 @@ export default function AddExpenseForm() {
               src="/icons/calendar.svg"
               alt="Calendar"
               className="form-input-icon-right w-6 h-6"
+              onClick={handleCalendarIconClick}
             />
           </div>
         </div>

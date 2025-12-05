@@ -154,6 +154,44 @@
   gap: 8px;
 }
 
+/* Date input: hide native browser picker so only the custom icon shows */
+.form-input[type="date"] {
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: none;
+  /* make room for our custom icon on the right */
+  padding-right: 44px;
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.form-input[type="date"]::-webkit-clear-button,
+.form-input[type="date"]::-webkit-inner-spin-button {
+  display: none;
+}
+
+/* Calendar icon styling */
+.form-input-icon-right {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  pointer-events: auto;
+  color: #d1d5db;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.form-input-icon-right:hover {
+  color: #9ca3af;
+}
+
 /* Expense Row Custom Styles */
 .expense-row-container {
   display: flex;
@@ -260,8 +298,9 @@
 }
 
 .summary-content {
-  /* padding: 0 24px 24px 24px;
-  width: calc(100% - 48px); */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .summary-item {
