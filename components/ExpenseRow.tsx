@@ -3,6 +3,7 @@ interface ExpenseRowProps {
   date: string;
   amount: number;
   category?: "food" | "gas" | "shopping" | "entertainment";
+  note?: string;
   onDelete?: () => void;
 }
 

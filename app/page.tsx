@@ -14,6 +14,7 @@ interface Expense {
   amount: number;
   date: string;
   category: "food" | "gas" | "shopping" | "entertainment";
+  note?: string;
 }
 
 export default function Home() {
