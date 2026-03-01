@@ -10,7 +10,7 @@ interface AddExpenseFormProps {
     amount: number;
     date: string;
     category: Category;
-  }) => void;
+  }) => Promise<void>;
 }
 
 export default function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
@@ -37,21 +37,25 @@ export default function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
     dateInputRef.current?.click();
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.title || !formData.amount) return;
-    onAdd({
-      title: formData.title,
-      amount: parseFloat(formData.amount),
-      date: formData.date,
-      category: formData.category,
-    });
-    setFormData({
-      title: "",
-      amount: "",
-      date: new Date().toISOString().split("T")[0],
-      category: "food",
-    });
+    try {
+      await onAdd({
+        title: formData.title,
+        amount: parseFloat(formData.amount),
+        date: formData.date,
+        category: formData.category,
+      });
+      setFormData({
+        title: "",
+        amount: "",
+        date: new Date().toISOString().split("T")[0],
+        category: "food",
+      });
+    } catch {
+      // onAdd failed — keep form data so user doesn't lose their input
+    }
   };
 
   return (
