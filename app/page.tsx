@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import AddExpenseForm from "@/components/AddExpenseForm";
 import SummaryCard from "@/components/SummaryCard";
 import ExpenseRow from "@/components/ExpenseRow";
+
+const API_URL = "http://localhost:3001/api/expenses";
 
 interface Expense {
   id: string;
@@ -15,55 +17,63 @@ interface Expense {
 }
 
 export default function Home() {
-  const [expenses, setExpenses] = useState<Expense[]>([
-    {
-      id: "1",
-      title: "Lunch at Restaurant",
-      amount: 25.5,
-      date: "Dec 3, 2024",
-      category: "food",
-    },
-    {
-      id: "2",
-      title: "Gas Station",
-      amount: 45.0,
-      date: "Dec 2, 2024",
-      category: "gas",
-    },
-    {
-      id: "3",
-      title: "Grocery Shopping",
-      amount: 85.3,
-      date: "Dec 1, 2024",
-      category: "shopping",
-    },
-    {
-      id: "4",
-      title: "Movie Tickets",
-      amount: 28.0,
-      date: "Nov 30, 2024",
-      category: "entertainment",
-    },
-  ]);
+  const [expenses, setExpenses] = useState<Expense[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch(API_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch expenses");
+        return res.json();
+      })
+      .then((data: Expense[]) => setExpenses(data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
 
   const totalExpenses = expenses.reduce((sum, exp) => sum + exp.amount, 0);
   const totalItems = expenses.length;
 
-  const handleDeleteExpense = (id: string) => {
-    setExpenses((prev) => prev.filter((expense) => expense.id !== id));
+  const handleAddExpense = async (newExpense: Omit<Expense, "id">) => {
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newExpense),
+      });
+      if (!res.ok) throw new Error("Failed to add expense");
+      const created: Expense = await res.json();
+      setExpenses((prev) => [created, ...prev]);
+    } catch (err: unknown) {
+      if (err instanceof Error) setError(err.message);
+    }
+  };
+
+  const handleDeleteExpense = async (id: string) => {
+    try {
+      const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("Failed to delete expense");
+      setExpenses((prev) => prev.filter((expense) => expense.id !== id));
+    } catch (err: unknown) {
+      if (err instanceof Error) setError(err.message);
+    }
   };
 
   return (
     <div className="container-main">
       <Header />
-      
+
       <div className="container-body">
         <div className="container-inner">
           <div className="container-content">
             {/* Left Sidebar - Form and Summary */}
             <div className="container-sidebar">
-              <AddExpenseForm />
-              <SummaryCard totalExpenses={totalExpenses} totalItems={totalItems} />
+              <AddExpenseForm onAdd={handleAddExpense} />
+              <SummaryCard
+                totalExpenses={totalExpenses}
+                totalItems={totalItems}
+              />
             </div>
 
             {/* Right Content - Recent Expenses */}
@@ -71,16 +81,39 @@ export default function Home() {
               <div className="card card-expenses">
                 <div className="expenses-header">
                   <div className="expenses-header-left">
-                    <img src="/icons/receipt.svg" alt="Expenses" className="expenses-header-icon" />
+                    <img
+                      src="/icons/receipt.svg"
+                      alt="Expenses"
+                      className="expenses-header-icon"
+                    />
                     <div className="expenses-header-title">Recent Expenses</div>
                   </div>
                   <div className="expenses-header-right">
-                    <img src="/icons/dots-vertical.svg" alt="Filter" className="expenses-header-filter-icon" />
-                    <div className="expenses-header-filter-text">Last 30 days</div>
+                    <img
+                      src="/icons/dots-vertical.svg"
+                      alt="Filter"
+                      className="expenses-header-filter-icon"
+                    />
+                    <div className="expenses-header-filter-text">
+                      Last 30 days
+                    </div>
                   </div>
                 </div>
 
                 <div className="expenses-list">
+                  {loading && (
+                    <p className="text-center py-4 text-gray-400">
+                      Loading expenses...
+                    </p>
+                  )}
+                  {error && (
+                    <p className="text-center py-4 text-red-400">{error}</p>
+                  )}
+                  {!loading && !error && expenses.length === 0 && (
+                    <p className="text-center py-4 text-gray-400">
+                      No expenses found.
+                    </p>
+                  )}
                   {expenses.map((expense) => (
                     <ExpenseRow
                       key={expense.id}
