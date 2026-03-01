@@ -2,16 +2,30 @@
 
 import { useState, useRef } from "react";
 
-export default function AddExpenseForm() {
+type Category = "food" | "gas" | "shopping" | "entertainment";
+
+interface AddExpenseFormProps {
+  onAdd: (expense: {
+    title: string;
+    amount: number;
+    date: string;
+    category: Category;
+  }) => void;
+}
+
+export default function AddExpenseForm({ onAdd }: AddExpenseFormProps) {
   const [formData, setFormData] = useState({
     title: "",
     amount: "",
     date: new Date().toISOString().split("T")[0],
+    category: "food" as Category,
   });
 
   const dateInputRef = useRef<HTMLInputElement>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -20,19 +34,23 @@ export default function AddExpenseForm() {
   };
 
   const handleCalendarIconClick = () => {
-    console.log("check on date picker click");
-    
     dateInputRef.current?.click();
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Add expense logic here
-    console.log("Form submitted:", formData);
+    if (!formData.title || !formData.amount) return;
+    onAdd({
+      title: formData.title,
+      amount: parseFloat(formData.amount),
+      date: formData.date,
+      category: formData.category,
+    });
     setFormData({
       title: "",
       amount: "",
       date: new Date().toISOString().split("T")[0],
+      category: "food",
     });
   };
 
@@ -99,6 +117,24 @@ export default function AddExpenseForm() {
               onClick={handleCalendarIconClick}
             />
           </div>
+        </div>
+
+        {/* Category Select */}
+        <div className="form-group-item">
+          <label className="form-label">
+            <span className="form-label-text">Category</span>
+          </label>
+          <select
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+            className="form-input"
+          >
+            <option value="food">Food</option>
+            <option value="gas">Gas</option>
+            <option value="shopping">Shopping</option>
+            <option value="entertainment">Entertainment</option>
+          </select>
         </div>
 
         {/* Submit Button */}

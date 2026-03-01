@@ -3,13 +3,11 @@ interface ExpenseRowProps {
   date: string;
   amount: number;
   category?: "food" | "gas" | "shopping" | "entertainment";
+  note?: string;
   onDelete?: () => void;
 }
 
-const categoryConfig: Record<
-  string,
-  { bgClass: string; iconEmoji: string }
-> = {
+const categoryConfig: Record<string, { bgClass: string; iconEmoji: string }> = {
   food: { bgClass: "category-food", iconEmoji: "🍽️" },
   gas: { bgClass: "category-gas", iconEmoji: "⛽" },
   shopping: { bgClass: "category-shopping", iconEmoji: "🛒" },
