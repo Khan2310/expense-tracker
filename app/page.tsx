@@ -37,18 +37,18 @@ export default function Home() {
   const totalItems = expenses.length;
 
   const handleAddExpense = async (newExpense: Omit<Expense, "id">) => {
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newExpense),
-      });
-      if (!res.ok) throw new Error("Failed to add expense");
-      const created: Expense = await res.json();
-      setExpenses((prev) => [created, ...prev]);
-    } catch (err: unknown) {
-      if (err instanceof Error) setError(err.message);
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newExpense),
+    });
+    if (!res.ok) {
+      const message = "Failed to add expense";
+      setError(message);
+      throw new Error(message);
     }
+    const created: Expense = await res.json();
+    setExpenses((prev) => [created, ...prev]);
   };
 
   const handleDeleteExpense = async (id: string) => {
