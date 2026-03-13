@@ -1,0 +1,15 @@
+{
+  "name": "expense-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server that exposes the expense_tracker MySQL database as tools",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.1",
+    "mysql2": "^3.11.0",
+    "uuid": "^9.0.0"
+  }
+}

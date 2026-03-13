@@ -25,7 +25,7 @@ app.get("/api/expenses", async (req, res) => {
 
 /** POST /api/expenses — add a new expense */
 app.post("/api/expenses", async (req, res) => {
-  const { title, amount, date, category, note } = req.body;
+  const { title, amount, date, category, is_mandatory, note } = req.body;
 
   if (!title || amount == null || !date || !category) {
     return res.status(400).json({ error: "All fields are required." });
@@ -37,13 +37,14 @@ app.post("/api/expenses", async (req, res) => {
     amount: parseFloat(amount),
     date,
     category,
+    is_mandatory: is_mandatory ? 1 : 0,
     note: note || null,
   };
 
   try {
     await pool.query(
-      "INSERT INTO expenses (id, title, amount, date, category, note) VALUES (?, ?, ?, ?, ?, ?)",
-      [newExpense.id, newExpense.title, newExpense.amount, newExpense.date, newExpense.category, newExpense.note]
+      "INSERT INTO expenses (id, title, amount, date, category, is_mandatory, note) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      [newExpense.id, newExpense.title, newExpense.amount, newExpense.date, newExpense.category, newExpense.is_mandatory, newExpense.note]
     );
     res.status(201).json(newExpense);
   } catch (err) {
